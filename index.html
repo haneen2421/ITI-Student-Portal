@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITI Application</title>
+    <style>
+        
+        :root {
+            --primary-color: #6a0572; 
+            --secondary-color: #ff6f61;
+            --background-color: #fce4ec;
+            --text-color: #333;
+            --container-bg: #fff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--background-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .page {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--container-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px ;
+            width: 90%;
+            max-width: 550px;
+            display: none;
+        }
+        
+       
+        #welcomePage {
+            display: block;
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+        }
+
+        .button {
+            padding: 12px 25px;
+            background-color: var(--secondary-color);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .button:hover {
+            background-color: #ff5241;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="welcomePage" class="page">
+        <h1>Welcome, dear client</h1>
+        <p>To apply for training at the ITI Institute, click the button below to go to the data form.</p>
+        <button id="startButton" class="button">Click Here</button>
+    </div>
+
+    <div id="applicationFormPage" class="page">
+        <h2>ITI Application Form</h2>
+        <form id="applicationForm">
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" required>
+            </div>
+            <div class="form-group">
+                <label for="submissionDate">Submission Date:</label>
+                <input type="date" id="submissionDate" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="university">University Name:</label>
+                <input type="text" id="university" required>
+            </div>
+            <div class="form-group">
+                <label for="courseName">Course Name:</label>
+                <select id="courseName" required>
+                    <option value="">--Select a Course--</option>
+                    <option value="CS50">CS50</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Mobile Development">Mobile Development</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="academicYear">Academic Year:</label>
+                <input type="text" id="academicYear" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="address">Address:</label>
+                <textarea id="address" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="nationalId">National ID:</label>
+                <input type="text" id="nationalId" required>
+            </div>
+            
+            <button type="submit" class="button">Submit</button>
+        </form>
+    </div>
+    
+    <div id="confirmationPage" class="page">
+        <h1>Thank you for applying!</h1>
+        <p>Your data has been submitted successfully.</p>
+        <p>The ITI team will review your application and contact you soon.</p>
+    </div>
+
+    <script>
+        
+        const startButton = document.getElementById('startButton');
+        const form = document.getElementById('applicationForm');
+
+        const welcomePage = document.getElementById('welcomePage');
+        const applicationFormPage = document.getElementById('applicationFormPage');
+        const confirmationPage = document.getElementById('confirmationPage');
+        
+        
+        startButton.addEventListener('click', function() {
+            welcomePage.style.display = 'none';
+            applicationFormPage.style.display = 'block';
+        });
+
+        
+        form.addEventListener('submit', function(event) {
+           
+            event.preventDefault();
+            
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                submissionDate: document.getElementById('submissionDate').value,
+                email: document.getElementById('email').value,
+                university: document.getElementById('university').value,
+                courseName: document.getElementById('courseName').value,
+                academicYear: document.getElementById('academicYear').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                nationalId: document.getElementById('nationalId').value
+            };
+            
+            
+            console.log('Applicant Data:', formData);
+            
+            
+            applicationFormPage.style.display = 'none';
+            
+            
+            confirmationPage.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
